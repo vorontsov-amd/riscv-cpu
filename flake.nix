@@ -8,9 +8,10 @@
 
   outputs = { self, nixpkgs, flake-utils }: 
     flake-utils.lib.eachDefaultSystem (system:
-      let pkgs = import nixpkgs { inherit system; };
+      let 
+        pkgs = import nixpkgs { inherit system; };
       in rec {
-        devShell = pkgs.mkShell {
+        devShell = pkgs.pkgsCross.riscv64-embedded.mkShell {
           packages = [
             pkgs.iverilog
             pkgs.gtkwave

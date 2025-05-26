@@ -21,6 +21,7 @@ module riscv (input  wire clk,
     wire JumpD;
     wire BranchD;
     wire ALUSrcD;
+    wire PCTargetUseReg;
 
     controllUnit controll(.op(InstrD[6:0]), .funct3(InstrD[14:12]), .funct7b5(InstrD[30]),
                           .ResultSrc(ResultSrcD),
@@ -30,7 +31,8 @@ module riscv (input  wire clk,
                           .Jump(JumpD),
                           .Branch(BranchD),
                           .ImmSrc(ImmSrcD),
-                          .ALUControl(ALUControlD)
+                          .ALUControl(ALUControlD),
+                          .PCTargetUseReg(PCTargetUseReg)
     );
 
     wire PCSrcE = BranchE & ZeroE | JumpE;
@@ -40,9 +42,12 @@ module riscv (input  wire clk,
     wire[31:0] PCFIn;
     wire[31:0] PCPlus4F;
     wire[31:0] PCTargetE;
+    wire[31:0] PCTargetRes;
+    wire[31:0] ALUResultE;
     wire StallF;
 
-    mux2  pcmux(.s0(PCPlus4F), .s1(PCTargetE), .s(PCSrcE), .sig(PCFIn));
+    mux2  pctarget(.s0(PCTargetE), .s1(ALUResultE), .s(PCTargetUseReg), .sig(PCTargetRes));
+    mux2  pcmux(.s0(PCPlus4F), .s1(PCTargetRes), .s(PCSrcE), .sig(PCFIn));
     pcreg pcreg(.clk(clk), .en(~StallF), .PCIn(PCFIn), .PCOut(PCF));
     adder pcadd4(.a(PCF), .b(32'd4), .res(PCPlus4F));
 
@@ -121,7 +126,6 @@ module riscv (input  wire clk,
     wire[31:0] srcAE;
     wire[31:0] srcBE;
     wire[31:0] WriteDataE;
-    wire[31:0] ALUResultE;
     wire[1:0] ForwardAE;
     wire[1:0] ForwardBE;
     wire ZeroE;

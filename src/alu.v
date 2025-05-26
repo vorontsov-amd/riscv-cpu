@@ -7,7 +7,8 @@ module alu(input wire[31:0] a, output wire[31:0] res,
                  (ALUop == 3'b101) ? ((a < b) ? 1 : 0):
                  (ALUop == 3'b011) ? (a | b):
                  (ALUop == 3'b010) ? (a & b):
-                                     31'bx;
+                 (ALUop == 3'b100) ? ((a + b) & 32'hFFFE):
+                                     32'bx;
 
     assign zero = (res == 0);
 

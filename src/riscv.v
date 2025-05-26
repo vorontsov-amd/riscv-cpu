@@ -21,7 +21,7 @@ module riscv (input  wire clk,
     wire JumpD;
     wire BranchD;
     wire ALUSrcD;
-    wire PCTargetUseReg;
+    wire PCTargetUseRegD;
 
     controllUnit controll(.op(InstrD[6:0]), .funct3(InstrD[14:12]), .funct7b5(InstrD[30]),
                           .ResultSrc(ResultSrcD),
@@ -32,7 +32,7 @@ module riscv (input  wire clk,
                           .Branch(BranchD),
                           .ImmSrc(ImmSrcD),
                           .ALUControl(ALUControlD),
-                          .PCTargetUseReg(PCTargetUseReg)
+                          .PCTargetUseReg(PCTargetUseRegD)
     );
 
     wire PCSrcE = BranchE & ZeroE | JumpE;
@@ -44,9 +44,10 @@ module riscv (input  wire clk,
     wire[31:0] PCTargetE;
     wire[31:0] PCTargetRes;
     wire[31:0] ALUResultE;
+    wire PCTargetUseRegE;
     wire StallF;
 
-    mux2  pctarget(.s0(PCTargetE), .s1(ALUResultE), .s(PCTargetUseReg), .sig(PCTargetRes));
+    mux2  pctarget(.s0(PCTargetE), .s1(ALUResultE), .s(PCTargetUseRegE), .sig(PCTargetRes));
     mux2  pcmux(.s0(PCPlus4F), .s1(PCTargetRes), .s(PCSrcE), .sig(PCFIn));
     pcreg pcreg(.clk(clk), .en(~StallF), .PCIn(PCFIn), .PCOut(PCF));
     adder pcadd4(.a(PCF), .b(32'd4), .res(PCPlus4F));
@@ -117,7 +118,8 @@ module riscv (input  wire clk,
                          .Rs2D(InstrD[24:20]),      .RdE(RdE),
                          .RdD(InstrD[11:7]),        .ImmExtE(ImmExtE),
                          .ImmExtD(ImmExtD),         .PCPlus4E(PCPlus4E),
-                         .PCPlus4D(PCPlus4D),
+                         .PCPlus4D(PCPlus4D),       .PCTargetUseRegE(PCTargetUseRegE),
+                         .PCTargetUseRegD(PCTargetUseRegD),
                          .clr(FlushE)
     );
 

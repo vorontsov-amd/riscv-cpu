@@ -13,7 +13,8 @@ module decodeToExecute(input wire clk,               output wire RegWriteE,
                        input wire[4:0] Rs2D,         output wire[4:0] RdE,
                        input wire[4:0] RdD,          output wire[31:0] ImmExtE,
                        input wire[31:0] ImmExtD,     output wire[31:0] PCPlus4E,
-                       input wire[31:0] PCPlus4D,
+                       input wire[31:0] PCPlus4D,    output wire PCTargetUseRegE,
+                       input wire PCTargetUseRegD,
                        input wire clr
 );
 

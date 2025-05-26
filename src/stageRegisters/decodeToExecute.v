@@ -18,10 +18,11 @@ module decodeToExecute(input wire clk,               output wire RegWriteE,
                        input wire clr
 );
 
-    reg[255:0] q = 0;
+    reg[185:0] q = 0;
 
     assign {RegWriteE, ResultSrcE, MemWriteE, JumpE, BranchE,
-            ALUControlE, ALUSrcE, rd1E, rd2E, PCE, Rs1E, Rs2E, RdE, ImmExtE, PCPlus4E} = q;
+            ALUControlE, ALUSrcE, rd1E, rd2E, PCE, Rs1E, Rs2E, 
+            RdE, ImmExtE, PCPlus4E, PCTargetUseRegE} = q;
 
     always @(posedge clk) begin
         if (clr)
@@ -29,7 +30,7 @@ module decodeToExecute(input wire clk,               output wire RegWriteE,
         else 
             q <= {RegWriteD, ResultSrcD, MemWriteD, JumpD,
                   BranchD, ALUControlD, ALUSrcD, rd1, rd2,
-                  PCD, Rs1D, Rs2D, RdD, ImmExtD, PCPlus4D};
+                  PCD, Rs1D, Rs2D, RdD, ImmExtD, PCPlus4D, PCTargetUseRegD};
     end
 
 endmodule

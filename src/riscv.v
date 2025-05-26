@@ -47,7 +47,7 @@ module riscv (input  wire clk,
     wire PCTargetUseRegE;
     wire StallF;
 
-    mux2  pctarget(.s0(PCTargetE), .s1(ALUResultE), .s(PCTargetUseRegE), .sig(PCTargetRes));
+    mux2  pctarget(.s0(PCTargetE), .s1(ALUResultE), .s(PCTargetUseRegD), .sig(PCTargetRes));
     mux2  pcmux(.s0(PCPlus4F), .s1(PCTargetRes), .s(PCSrcE), .sig(PCFIn));
     pcreg pcreg(.clk(clk), .en(~StallF), .PCIn(PCFIn), .PCOut(PCF));
     adder pcadd4(.a(PCF), .b(32'd4), .res(PCPlus4F));

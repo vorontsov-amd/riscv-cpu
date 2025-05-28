@@ -26,7 +26,7 @@ module regfile(input wire clk,       output wire[31:0] rd1,
         end
         $display("End");
     end
-1
+    
 endmodule
 
 //-------------------------------------------------------------------------

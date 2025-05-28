@@ -12,7 +12,7 @@ module testbench();
     initial begin
         $dumpvars;
         $display("Test started...");
-        #1000
+        #20000
         $finish;
     end
 

@@ -17,7 +17,7 @@ module dmem(input clk, output wire[31:0] rd,
             input wire[31:0] a,
             input wire[31:0] wd);
 
-    reg[31:0] RAM[63:0];
+    reg[31:0] RAM[1024:0];
     assign rd = RAM[a[31:2]]; // word aligned
 
     always @(posedge clk) begin

@@ -72,7 +72,7 @@ module aluDecoder(input wire opb5,         output reg[2:0] ALUControl,
             2'b00: ALUControl = 3'b000;       // addition on lw, sw
             2'b01: case(funct3)
                 3'b000: ALUControl = 3'b001;  // subtraction on check a == b
-                3'b100: ALUControl = 3'b101;  // check a < b for blt
+                3'b100: ALUControl = 3'b110;  // check a < b for blt
             endcase
             2'b11: ALUControl = 3'b100;       // jalr operation
             2'b10: case(funct3)               // R–type or I–type ALU
